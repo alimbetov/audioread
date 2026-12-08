@@ -41,7 +41,7 @@ def register():
     return k,tid
 
 def admit(k):
-    return one("SELECT stt.admit('test',%s,'audio',%s,%s::jsonb)",(k,f"test/{k}.mp3",json.dumps({"model":"tiny"})),user="ci_api",password="ci_api")
+    return one("SELECT stt.admit('test',%s,'audio',%s,%s::jsonb)",(k,f"test/{k}.mp3",json.dumps({"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","device":"cpu","computeType":"int8","language":"auto","preparationProfile":"standard","engineVersion":"ci-test"})),user="ci_api",password="ci_api")
 
 def claim():
     rows=sql("SELECT id,claim_token FROM stt.claim('ci-worker')",user="ci_worker",password="ci_worker")
@@ -69,7 +69,7 @@ def test_concurrency():
     claims=[x for x in parallel(32,lambda _:claim()) if x]
     check(len(claims)==1 and claims[0][0]==tid,"one claim")
     check(one("SELECT count(*) FROM stt.attempt")==1,"one attempt")
-    check(worker("SELECT stt.complete(%s,%s,'Привет','ru',0.9,NULL,'{}')",claims[0]),"complete")
+    check(worker("SELECT stt.complete(%s,%s,'Привет','ru',0.9,NULL,'{"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","engineVersion":"ci-test","ffmpegVersion":"ci-test","sourceFormat":"mp3","sourceCodec":"mp3","audioDurationSeconds":1,"processingDurationSeconds":1,"preparedSampleRate":16000,"preparedChannels":1,"preparedCodec":"pcm_s16le","conversionPerformed":true}')",claims[0]),"complete")
     quota()
     reset()
     sql("UPDATE stt.quota SET pending_limit=3 WHERE scope='client:test'")
@@ -92,7 +92,7 @@ def test_retry():
     due(tid); _,token2=claim()
     expire(tid)
     check(not worker("SELECT stt.heartbeat(%s,%s)",(tid,token2)),"expired heartbeat")
-    check(not worker("SELECT stt.complete(%s,%s,'bad','ru',0.9,NULL,'{}')",(tid,token2)),"expired completion")
+    check(not worker("SELECT stt.complete(%s,%s,'bad','ru',0.9,NULL,'{"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","engineVersion":"ci-test","ffmpegVersion":"ci-test","sourceFormat":"mp3","sourceCodec":"mp3","audioDurationSeconds":1,"processingDurationSeconds":1,"preparedSampleRate":16000,"preparedChannels":1,"preparedCodec":"pcm_s16le","conversionPerformed":true}')",(tid,token2)),"expired completion")
     recover=lambda _:one("SELECT stt.recover(%s,%s)",(tid,token2),user="ci_recovery",password="ci_recovery")
     check(parallel(16,recover).count(True)==1,"exactly one recovery")
     due(tid); _,token3=claim()
@@ -115,7 +115,7 @@ def test_roles():
     check(sql("SELECT * FROM stt.read_task('foreign',%s)",(k,),user="ci_api",password="ci_api")==[],"foreign read")
     admit(k); _,token=claim()
     check(one("SELECT stt.erase(%s,'retention')",(tid,),user="ci_retention",password="ci_retention"),"erase active")
-    check(not worker("SELECT stt.complete(%s,%s,'late','ru',0.9,NULL,'{}')",(tid,token)),"erasure fence")
+    check(not worker("SELECT stt.complete(%s,%s,'late','ru',0.9,NULL,'{"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","engineVersion":"ci-test","ffmpegVersion":"ci-test","sourceFormat":"mp3","sourceCodec":"mp3","audioDurationSeconds":1,"processingDurationSeconds":1,"preparedSampleRate":16000,"preparedChannels":1,"preparedCodec":"pcm_s16le","conversionPerformed":true}')",(tid,token)),"erasure fence")
     quota()
 
 def test_atomicity():
@@ -123,7 +123,7 @@ def test_atomicity():
     k,tid=register(); admit(k); _,token=claim()
     # Force a failure after attempt update: the complete routine must roll back.
     try:
-        worker("SELECT stt.complete(%s,%s,'bad','ru',2.0,NULL,'{}')",(tid,token))
+        worker("SELECT stt.complete(%s,%s,'bad','ru',2.0,NULL,'{"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","engineVersion":"ci-test","ffmpegVersion":"ci-test","sourceFormat":"mp3","sourceCodec":"mp3","audioDurationSeconds":1,"processingDurationSeconds":1,"preparedSampleRate":16000,"preparedChannels":1,"preparedCodec":"pcm_s16le","conversionPerformed":true}')",(tid,token))
     except psycopg.errors.CheckViolation:
         pass
     else:
@@ -137,7 +137,7 @@ def test_atomicity():
         lock.execute("BEGIN")
         lock.execute("SELECT 1 FROM stt.quota WHERE scope='global' FOR UPDATE")
         with cf.ThreadPoolExecutor(max_workers=1) as ex:
-            f=ex.submit(worker,"SELECT stt.complete(%s,%s,'late','ru',0.9,NULL,'{}')",(tid,token))
+            f=ex.submit(worker,"SELECT stt.complete(%s,%s,'late','ru',0.9,NULL,'{"schemaVersion":1,"model":"tiny","modelRevision":"ci-test","modelSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","engineVersion":"ci-test","ffmpegVersion":"ci-test","sourceFormat":"mp3","sourceCodec":"mp3","audioDurationSeconds":1,"processingDurationSeconds":1,"preparedSampleRate":16000,"preparedChannels":1,"preparedCodec":"pcm_s16le","conversionPerformed":true}')",(tid,token))
             time.sleep(3)
             lock.execute("COMMIT")
             check(f.result(timeout=10) is False,"post-lock fence")
