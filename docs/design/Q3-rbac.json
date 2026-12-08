@@ -1,0 +1,82 @@
+{
+  "policy": "deny by default; verified client scope; no implicit admin bypass; internal probe network only",
+  "operations": [
+    {
+      "operationId": "submitTranscription",
+      "method": "post",
+      "path": "/api/v1/transcriptions",
+      "role": "STT_SUBMIT",
+      "scope": "own client task",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "getTranscriptionStatus",
+      "method": "get",
+      "path": "/api/v1/transcriptions/{key}/status",
+      "role": "STT_READ",
+      "scope": "own client task",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "getTranscriptionResult",
+      "method": "get",
+      "path": "/api/v1/transcriptions/{key}",
+      "role": "STT_READ",
+      "scope": "own client task",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "retryTranscription",
+      "method": "post",
+      "path": "/api/v1/transcriptions/{key}/retry",
+      "role": "STT_RETRY",
+      "scope": "own client task",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "downloadTranscription",
+      "method": "get",
+      "path": "/api/v1/transcriptions/{key}/file",
+      "role": "STT_READ",
+      "scope": "own client task",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "getLiveness",
+      "method": "get",
+      "path": "/health/live",
+      "role": "INTERNAL_PROBE",
+      "scope": "internal network",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "getReadiness",
+      "method": "get",
+      "path": "/health/ready",
+      "role": "INTERNAL_PROBE",
+      "scope": "internal network",
+      "foreignTask": 404
+    },
+    {
+      "operationId": "getMetrics",
+      "method": "get",
+      "path": "/metrics",
+      "role": "STT_MONITOR",
+      "scope": "internal network",
+      "foreignTask": 404
+    }
+  ],
+  "internal": {
+    "registration": "mapped DB principal only",
+    "claim": "worker role",
+    "recover": "recovery role",
+    "erase": "retention role",
+    "migrate": "migration owner"
+  },
+  "negative": [
+    "missing/invalid JWT 401",
+    "valid token missing role 403",
+    "foreign or missing task 404",
+    "no public health/metrics ingress"
+  ]
+}

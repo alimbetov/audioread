@@ -1,0 +1,1881 @@
+{
+  "version": "3.0-candidate",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "requirement": "Приём idempotencyKey UUID",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-001",
+        "FAS-002"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "requirement": "Приём filePath",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-006",
+        "FAS-043",
+        "FAS-044"
+      ]
+    },
+    {
+      "id": "FR-003",
+      "requirement": "Поиск существующей записи PostgreSQL",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-003",
+        "FAS-075"
+      ]
+    },
+    {
+      "id": "FR-004",
+      "requirement": "Проверка соответствия файла записи",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-006",
+        "FAS-045",
+        "FAS-090"
+      ]
+    },
+    {
+      "id": "FR-005",
+      "requirement": "Атомарный INIT → PENDING",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-004",
+        "FAS-007"
+      ]
+    },
+    {
+      "id": "FR-006",
+      "requirement": "Идемпотентность повторного POST",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-005",
+        "FAS-007",
+        "FAS-047"
+      ]
+    },
+    {
+      "id": "FR-007",
+      "requirement": "Асинхронная обработка",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [
+        "submitTranscription"
+      ],
+      "fasIds": [
+        "FAS-001",
+        "FAS-050"
+      ]
+    },
+    {
+      "id": "FR-008",
+      "requirement": "Получение файла RustFS",
+      "priority": "P0",
+      "component": "storage",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-008",
+        "FAS-009",
+        "FAS-010",
+        "FAS-011",
+        "FAS-012",
+        "FAS-013",
+        "FAS-014",
+        "FAS-034",
+        "FAS-042",
+        "FAS-070",
+        "FAS-091"
+      ]
+    },
+    {
+      "id": "FR-009",
+      "requirement": "Декодирование аудио",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-015",
+        "FAS-016",
+        "FAS-018",
+        "FAS-063",
+        "FAS-067"
+      ]
+    },
+    {
+      "id": "FR-010",
+      "requirement": "Автоопределение языка",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-019",
+        "FAS-020",
+        "FAS-021",
+        "FAS-098"
+      ]
+    },
+    {
+      "id": "FR-011",
+      "requirement": "Распознавание речи",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-019",
+        "FAS-020",
+        "FAS-021",
+        "FAS-022",
+        "FAS-071",
+        "FAS-099"
+      ]
+    },
+    {
+      "id": "FR-012",
+      "requirement": "Сохранение текста PostgreSQL",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-023",
+        "FAS-024"
+      ]
+    },
+    {
+      "id": "FR-013",
+      "requirement": "Сохранение языка",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-019",
+        "FAS-020",
+        "FAS-021"
+      ]
+    },
+    {
+      "id": "FR-014",
+      "requirement": "Атомарный COMPLETED",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-024",
+        "FAS-033",
+        "FAS-079",
+        "FAS-080"
+      ]
+    },
+    {
+      "id": "FR-015",
+      "requirement": "Регистрация ошибок",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-014",
+        "FAS-015",
+        "FAS-036",
+        "FAS-102"
+      ]
+    },
+    {
+      "id": "FR-016",
+      "requirement": "Автоматический retry временных ошибок",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [
+        "retryTranscription"
+      ],
+      "fasIds": [
+        "FAS-034",
+        "FAS-036",
+        "FAS-064",
+        "FAS-065"
+      ]
+    },
+    {
+      "id": "FR-017",
+      "requirement": "Recovery зависших задач",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-031",
+        "FAS-032",
+        "FAS-035",
+        "FAS-089",
+        "FAS-030"
+      ]
+    },
+    {
+      "id": "FR-018",
+      "requirement": "Параллельные Worker",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-028",
+        "FAS-029",
+        "FAS-072",
+        "FAS-087"
+      ]
+    },
+    {
+      "id": "FR-019",
+      "requirement": "Получение статуса",
+      "priority": "P0",
+      "component": "api",
+      "operationIds": [
+        "getTranscriptionStatus"
+      ],
+      "fasIds": [
+        "FAS-025",
+        "FAS-039",
+        "FAS-040",
+        "FAS-041"
+      ]
+    },
+    {
+      "id": "FR-020",
+      "requirement": "Получение текста",
+      "priority": "P0",
+      "component": "api",
+      "operationIds": [
+        "getTranscriptionResult"
+      ],
+      "fasIds": [
+        "FAS-026",
+        "FAS-041"
+      ]
+    },
+    {
+      "id": "FR-021",
+      "requirement": "TXT export",
+      "priority": "P0",
+      "component": "api",
+      "operationIds": [
+        "downloadTranscription"
+      ],
+      "fasIds": [
+        "FAS-027"
+      ]
+    },
+    {
+      "id": "FR-022",
+      "requirement": "CPU/GPU профили",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-104",
+        "FAS-105"
+      ]
+    },
+    {
+      "id": "FR-023",
+      "requirement": "Конфигурируемая модель",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-100"
+      ]
+    },
+    {
+      "id": "FR-024",
+      "requirement": "Принудительный язык",
+      "priority": "P1",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-025",
+      "requirement": "Смешанная речь",
+      "priority": "P1",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-026",
+      "requirement": "Сегменты и timestamps",
+      "priority": "P1",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-027",
+      "requirement": "Speaker diarization",
+      "priority": "P2",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-028",
+      "requirement": "SRT/VTT",
+      "priority": "P2",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-029",
+      "requirement": "Определение фактического формата",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-061",
+        "FAS-093"
+      ]
+    },
+    {
+      "id": "FR-030",
+      "requirement": "Определение кодека",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-073",
+        "FAS-093"
+      ]
+    },
+    {
+      "id": "FR-031",
+      "requirement": "Определение параметров дорожки",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-057",
+        "FAS-058",
+        "FAS-059",
+        "FAS-093"
+      ]
+    },
+    {
+      "id": "FR-032",
+      "requirement": "Конвертация в единый стандарт",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-051",
+        "FAS-052",
+        "FAS-053",
+        "FAS-054",
+        "FAS-067"
+      ]
+    },
+    {
+      "id": "FR-033",
+      "requirement": "Извлечение аудио из видео",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-055",
+        "FAS-056",
+        "FAS-062"
+      ]
+    },
+    {
+      "id": "FR-034",
+      "requirement": "Stereo → Mono",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-057"
+      ]
+    },
+    {
+      "id": "FR-035",
+      "requirement": "Resampling 16 kHz",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-058",
+        "FAS-059"
+      ]
+    },
+    {
+      "id": "FR-036",
+      "requirement": "Пропуск ненужной конвертации",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-060"
+      ]
+    },
+    {
+      "id": "FR-037",
+      "requirement": "Валидация подготовленного файла",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-067",
+        "FAS-094"
+      ]
+    },
+    {
+      "id": "FR-038",
+      "requirement": "Сохранение метаданных подготовки",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-071",
+        "FAS-100"
+      ]
+    },
+    {
+      "id": "FR-039",
+      "requirement": "Управление временным хранилищем",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-046",
+        "FAS-068",
+        "FAS-069",
+        "FAS-072",
+        "FAS-095"
+      ]
+    },
+    {
+      "id": "FR-040",
+      "requirement": "Лимиты ресурсов FFmpeg",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-017",
+        "FAS-064",
+        "FAS-074",
+        "FAS-092",
+        "FAS-094",
+        "FAS-066"
+      ]
+    },
+    {
+      "id": "FR-041",
+      "requirement": "Нормализация громкости",
+      "priority": "P1",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-042",
+      "requirement": "Шумоподавление",
+      "priority": "P1",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-043",
+      "requirement": "Профили подготовки",
+      "priority": "P1",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-044",
+      "requirement": "Выбор дорожки",
+      "priority": "P1",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": []
+    },
+    {
+      "id": "FR-045",
+      "requirement": "Restricted registration, immutable identity, DB roles",
+      "priority": "P0",
+      "component": "admission",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-075",
+        "FAS-076",
+        "FAS-077"
+      ]
+    },
+    {
+      "id": "FR-046",
+      "requirement": "Full state invariants and transaction fencing",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-078",
+        "FAS-079",
+        "FAS-080"
+      ]
+    },
+    {
+      "id": "FR-047",
+      "requirement": "Idempotent manual retry and bounded budget",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [
+        "retryTranscription"
+      ],
+      "fasIds": [
+        "FAS-037",
+        "FAS-038",
+        "FAS-081",
+        "FAS-082"
+      ]
+    },
+    {
+      "id": "FR-048",
+      "requirement": "Strict HTTP schemas, safe errors, operation coverage",
+      "priority": "P0",
+      "component": "api",
+      "operationIds": [
+        "submitTranscription",
+        "getTranscriptionStatus",
+        "getTranscriptionResult",
+        "retryTranscription",
+        "downloadTranscription",
+        "getLiveness",
+        "getReadiness",
+        "getMetrics"
+      ],
+      "fasIds": [
+        "FAS-083",
+        "FAS-084",
+        "FAS-085"
+      ]
+    },
+    {
+      "id": "FR-049",
+      "requirement": "Atomic quota, fairness, backpressure",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-086",
+        "FAS-087"
+      ]
+    },
+    {
+      "id": "FR-050",
+      "requirement": "Deadline and supervised inference",
+      "priority": "P0",
+      "component": "queue/recovery",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-088",
+        "FAS-089"
+      ]
+    },
+    {
+      "id": "FR-051",
+      "requirement": "Exact object version/hash verification",
+      "priority": "P0",
+      "component": "storage",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-090",
+        "FAS-091"
+      ]
+    },
+    {
+      "id": "FR-052",
+      "requirement": "FFmpeg sandbox and media allowlist",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-092",
+        "FAS-093"
+      ]
+    },
+    {
+      "id": "FR-053",
+      "requirement": "Bounded decode and scratch reservation",
+      "priority": "P0",
+      "component": "media",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-094",
+        "FAS-095"
+      ]
+    },
+    {
+      "id": "FR-054",
+      "requirement": "Long audio, deterministic overlap assembly",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-096",
+        "FAS-097"
+      ]
+    },
+    {
+      "id": "FR-055",
+      "requirement": "Quality thresholds and no-speech correctness",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-098",
+        "FAS-099"
+      ]
+    },
+    {
+      "id": "FR-056",
+      "requirement": "Model/config snapshot and provenance",
+      "priority": "P0",
+      "component": "inference/result",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-100"
+      ]
+    },
+    {
+      "id": "FR-057",
+      "requirement": "Retention, erasure, audit",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-101",
+        "FAS-102"
+      ]
+    },
+    {
+      "id": "FR-058",
+      "requirement": "Backup/restore and reconciliation",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-103"
+      ]
+    },
+    {
+      "id": "FR-059",
+      "requirement": "Reproducible runtime and migrations",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [],
+      "fasIds": [
+        "FAS-104"
+      ]
+    },
+    {
+      "id": "FR-060",
+      "requirement": "Capacity, health, operational acceptance",
+      "priority": "P0",
+      "component": "operations",
+      "operationIds": [
+        "getLiveness",
+        "getReadiness",
+        "getMetrics"
+      ],
+      "fasIds": [
+        "FAS-105",
+        "FAS-106",
+        "FAS-048",
+        "FAS-049",
+        "FAS-050"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "FAS-001",
+      "scenario": "Валидный POST → 202",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-001",
+        "FR-007"
+      ]
+    },
+    {
+      "id": "FAS-002",
+      "scenario": "Невалидный UUID → 422",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-001"
+      ]
+    },
+    {
+      "id": "FAS-003",
+      "scenario": "Неизвестный ключ → 404",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-003"
+      ]
+    },
+    {
+      "id": "FAS-004",
+      "scenario": "Атомарный INIT → PENDING",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-005"
+      ]
+    },
+    {
+      "id": "FAS-005",
+      "scenario": "Повторный POST не создаёт задачу",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-006"
+      ]
+    },
+    {
+      "id": "FAS-006",
+      "scenario": "Другой путь с тем же ключом → 409",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-002",
+        "FR-004"
+      ]
+    },
+    {
+      "id": "FAS-007",
+      "scenario": "100 конкурентных POST → один переход",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-005",
+        "FR-006"
+      ]
+    },
+    {
+      "id": "FAS-008",
+      "scenario": "MP3 из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-009",
+      "scenario": "WAV из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-010",
+      "scenario": "M4A из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-011",
+      "scenario": "OGG/Opus из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-012",
+      "scenario": "WebM/Opus из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-013",
+      "scenario": "FLAC из RustFS",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-014",
+      "scenario": "Отсутствующий объект → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008",
+        "FR-015"
+      ]
+    },
+    {
+      "id": "FAS-015",
+      "scenario": "Повреждённый файл → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-009",
+        "FR-015"
+      ]
+    },
+    {
+      "id": "FAS-016",
+      "scenario": "Неподдерживаемый формат → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-009"
+      ]
+    },
+    {
+      "id": "FAS-017",
+      "scenario": "Лимит размера → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-040"
+      ]
+    },
+    {
+      "id": "FAS-018",
+      "scenario": "Лимит длительности → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-009"
+      ]
+    },
+    {
+      "id": "FAS-019",
+      "scenario": "Реальный Whisper RU → ru",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-010",
+        "FR-011",
+        "FR-013"
+      ]
+    },
+    {
+      "id": "FAS-020",
+      "scenario": "Реальный Whisper KK → kk",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-010",
+        "FR-011",
+        "FR-013"
+      ]
+    },
+    {
+      "id": "FAS-021",
+      "scenario": "Реальный Whisper EN → en",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-010",
+        "FR-011",
+        "FR-013"
+      ]
+    },
+    {
+      "id": "FAS-022",
+      "scenario": "Нет речи → COMPLETED, пустой текст, NO_SPEECH",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-011"
+      ]
+    },
+    {
+      "id": "FAS-023",
+      "scenario": "UTF-8 без повреждения",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-012"
+      ]
+    },
+    {
+      "id": "FAS-024",
+      "scenario": "Атомарный text + COMPLETED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-012",
+        "FR-014"
+      ]
+    },
+    {
+      "id": "FAS-025",
+      "scenario": "GET status → 200",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-019"
+      ]
+    },
+    {
+      "id": "FAS-026",
+      "scenario": "GET result → 200",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-020"
+      ]
+    },
+    {
+      "id": "FAS-027",
+      "scenario": "TXT: корректные имя и содержимое",
+      "expected": "P1",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-021"
+      ]
+    },
+    {
+      "id": "FAS-028",
+      "scenario": "Несколько Worker захватывают разные задачи",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-018"
+      ]
+    },
+    {
+      "id": "FAS-029",
+      "scenario": "Один действующий claim на задачу",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-018"
+      ]
+    },
+    {
+      "id": "FAS-030",
+      "scenario": "Heartbeat продлевает lease",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-017"
+      ]
+    },
+    {
+      "id": "FAS-031",
+      "scenario": "Истечение lease → recovery",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-017"
+      ]
+    },
+    {
+      "id": "FAS-032",
+      "scenario": "Crash Worker → восстановление",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-017"
+      ]
+    },
+    {
+      "id": "FAS-033",
+      "scenario": "Stale claim не публикует результат",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-014"
+      ]
+    },
+    {
+      "id": "FAS-034",
+      "scenario": "RustFS временно недоступен → retry",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008",
+        "FR-016"
+      ]
+    },
+    {
+      "id": "FAS-035",
+      "scenario": "PostgreSQL временно недоступен → recovery",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-017"
+      ]
+    },
+    {
+      "id": "FAS-036",
+      "scenario": "Исчерпан бюджет попыток → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-015",
+        "FR-016"
+      ]
+    },
+    {
+      "id": "FAS-037",
+      "scenario": "Ручной retry FAILED → PENDING",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-047"
+      ]
+    },
+    {
+      "id": "FAS-038",
+      "scenario": "Retry COMPLETED → 409",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-047"
+      ]
+    },
+    {
+      "id": "FAS-039",
+      "scenario": "Нет JWT → 401",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-019"
+      ]
+    },
+    {
+      "id": "FAS-040",
+      "scenario": "Недостаточно прав → 403",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-019"
+      ]
+    },
+    {
+      "id": "FAS-041",
+      "scenario": "Чужая задача → 404",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-019",
+        "FR-020"
+      ]
+    },
+    {
+      "id": "FAS-042",
+      "scenario": "Запись в RustFS запрещена",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-043",
+      "scenario": "Path traversal отклонён",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-002"
+      ]
+    },
+    {
+      "id": "FAS-044",
+      "scenario": "SSRF отклонён",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-002"
+      ]
+    },
+    {
+      "id": "FAS-045",
+      "scenario": "Изменение версии объекта → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-004"
+      ]
+    },
+    {
+      "id": "FAS-046",
+      "scenario": "Очистка временных файлов",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-039"
+      ]
+    },
+    {
+      "id": "FAS-047",
+      "scenario": "Перезапуск API не теряет задачи",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-006"
+      ]
+    },
+    {
+      "id": "FAS-048",
+      "scenario": "Метрики корректны",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-060"
+      ]
+    },
+    {
+      "id": "FAS-049",
+      "scenario": "OpenAPI соответствует HTTP",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-060"
+      ]
+    },
+    {
+      "id": "FAS-050",
+      "scenario": "Golden Journey",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-007",
+        "FR-060"
+      ]
+    },
+    {
+      "id": "FAS-051",
+      "scenario": "MP3 → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-032"
+      ]
+    },
+    {
+      "id": "FAS-052",
+      "scenario": "M4A → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-032"
+      ]
+    },
+    {
+      "id": "FAS-053",
+      "scenario": "OGG/Opus → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-032"
+      ]
+    },
+    {
+      "id": "FAS-054",
+      "scenario": "WebM → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-032"
+      ]
+    },
+    {
+      "id": "FAS-055",
+      "scenario": "MP4 → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-033"
+      ]
+    },
+    {
+      "id": "FAS-056",
+      "scenario": "MOV → WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-033"
+      ]
+    },
+    {
+      "id": "FAS-057",
+      "scenario": "Stereo → Mono",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-031",
+        "FR-034"
+      ]
+    },
+    {
+      "id": "FAS-058",
+      "scenario": "48 kHz → 16 kHz",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-031",
+        "FR-035"
+      ]
+    },
+    {
+      "id": "FAS-059",
+      "scenario": "44.1 kHz → 16 kHz",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-031",
+        "FR-035"
+      ]
+    },
+    {
+      "id": "FAS-060",
+      "scenario": "Совместимый WAV без конвертации",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-036"
+      ]
+    },
+    {
+      "id": "FAS-061",
+      "scenario": "Неверное расширение: формат по содержимому",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-029"
+      ]
+    },
+    {
+      "id": "FAS-062",
+      "scenario": "Видео без аудио → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-033"
+      ]
+    },
+    {
+      "id": "FAS-063",
+      "scenario": "Повреждённый контейнер → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-009"
+      ]
+    },
+    {
+      "id": "FAS-064",
+      "scenario": "Timeout FFmpeg → retry",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-016",
+        "FR-040"
+      ]
+    },
+    {
+      "id": "FAS-065",
+      "scenario": "Недостаточно диска → retry",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-016"
+      ]
+    },
+    {
+      "id": "FAS-066",
+      "scenario": "Лимит длительности → FAILED",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-040"
+      ]
+    },
+    {
+      "id": "FAS-067",
+      "scenario": "Валидация выходного WAV",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-009",
+        "FR-032",
+        "FR-037"
+      ]
+    },
+    {
+      "id": "FAS-068",
+      "scenario": "Очистка после ошибки конвертации",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-039"
+      ]
+    },
+    {
+      "id": "FAS-069",
+      "scenario": "Очистка после аварии Worker",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-039"
+      ]
+    },
+    {
+      "id": "FAS-070",
+      "scenario": "Исходный объект неизменён",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008"
+      ]
+    },
+    {
+      "id": "FAS-071",
+      "scenario": "Конвертация → реальный Whisper → PostgreSQL",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-011",
+        "FR-038"
+      ]
+    },
+    {
+      "id": "FAS-072",
+      "scenario": "Параллельная конвертация изолирована",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-018",
+        "FR-039"
+      ]
+    },
+    {
+      "id": "FAS-073",
+      "scenario": "AAC, WMA, AMR, FLAC — каждый отдельно",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-030"
+      ]
+    },
+    {
+      "id": "FAS-074",
+      "scenario": "Внешний URL в FFmpeg запрещён",
+      "expected": "P0",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-040"
+      ]
+    },
+    {
+      "id": "FAS-075",
+      "scenario": "Register uploaded object via restricted role; repeat",
+      "expected": "One INIT, same ID; no claim",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-003",
+        "FR-045"
+      ]
+    },
+    {
+      "id": "FAS-076",
+      "scenario": "Direct INSERT/UPDATE, spoof client, change source",
+      "expected": "DB rejects; no mutation",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-045"
+      ]
+    },
+    {
+      "id": "FAS-077",
+      "scenario": "Register same key with different identity",
+      "expected": "Conflict; original unchanged",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-045"
+      ]
+    },
+    {
+      "id": "FAS-078",
+      "scenario": "Try invalid status/claim tuple via SQL",
+      "expected": "Constraint/guard rejects",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-046"
+      ]
+    },
+    {
+      "id": "FAS-079",
+      "scenario": "Block row lock beyond lease; attempt finalize",
+      "expected": "DB wall clock rejects stale completion",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-014",
+        "FR-046"
+      ]
+    },
+    {
+      "id": "FAS-080",
+      "scenario": "Inject failure between task/attempt writes",
+      "expected": "Both rollback; recovery consistent",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-014",
+        "FR-046"
+      ]
+    },
+    {
+      "id": "FAS-081",
+      "scenario": "Concurrent same retry command",
+      "expected": "One budget increase, same 202",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-047"
+      ]
+    },
+    {
+      "id": "FAS-082",
+      "scenario": "Exhaust manual cap or permanent failure retry",
+      "expected": "409, no extra claim",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-047"
+      ]
+    },
+    {
+      "id": "FAS-083",
+      "scenario": "Malformed/duplicate/unknown JSON, media type, body size",
+      "expected": "Exact 400/422/415/413; no state mutation",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-048"
+      ]
+    },
+    {
+      "id": "FAS-084",
+      "scenario": "Token invalid issuer/audience/expiry/algorithm, foreign key",
+      "expected": "401/404, no data disclosure",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-048"
+      ]
+    },
+    {
+      "id": "FAS-085",
+      "scenario": "Full HTTP operation matrix incl health/metrics",
+      "expected": "OpenAPI response/status/header validation",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-048"
+      ]
+    },
+    {
+      "id": "FAS-086",
+      "scenario": "Concurrent admissions at quota boundary",
+      "expected": "Quota never exceeded, rejected INIT unchanged",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-049"
+      ]
+    },
+    {
+      "id": "FAS-087",
+      "scenario": "Mixed tenants, saturated queue, duplicate submit",
+      "expected": "No starvation, active cap, duplicate bypass quota",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-018",
+        "FR-049"
+      ]
+    },
+    {
+      "id": "FAS-088",
+      "scenario": "Hung native inference with heartbeat alive",
+      "expected": "Deadline enforced; child terminated, retry/FAILED",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-050"
+      ]
+    },
+    {
+      "id": "FAS-089",
+      "scenario": "Lease lost during shutdown/DB outage",
+      "expected": "No stale stage/fail/result writes",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-017",
+        "FR-050"
+      ]
+    },
+    {
+      "id": "FAS-090",
+      "scenario": "Change object between HEAD and GET",
+      "expected": "Exact version read or mismatch FAILED",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-004",
+        "FR-051"
+      ]
+    },
+    {
+      "id": "FAS-091",
+      "scenario": "Partial download, wrong bytes/length",
+      "expected": "No inference before integrity pass",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-008",
+        "FR-051"
+      ]
+    },
+    {
+      "id": "FAS-092",
+      "scenario": "Playlist, remote/local reference, hostile media",
+      "expected": "No network or unintended file access",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-040",
+        "FR-052"
+      ]
+    },
+    {
+      "id": "FAS-093",
+      "scenario": "All P0 container/codec pairs; multitrack",
+      "expected": "Canonical WAV, deterministic selected stream",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-029",
+        "FR-030",
+        "FR-031",
+        "FR-052"
+      ]
+    },
+    {
+      "id": "FAS-094",
+      "scenario": "False duration, oversized decoded output",
+      "expected": "Bounded termination, no truncated success",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-037",
+        "FR-040",
+        "FR-053"
+      ]
+    },
+    {
+      "id": "FAS-095",
+      "scenario": "Parallel reservation and orphan cleanup",
+      "expected": "Quota preserved, active files safe",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-039",
+        "FR-053"
+      ]
+    },
+    {
+      "id": "FAS-096",
+      "scenario": "45/90/180min real Whisper",
+      "expected": "Completion within qualified resource/deadline limits",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-054"
+      ]
+    },
+    {
+      "id": "FAS-097",
+      "scenario": "Speech across overlap, intentional repetitions",
+      "expected": "No boundary loss or unintended deduplication",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-054"
+      ]
+    },
+    {
+      "id": "FAS-098",
+      "scenario": "Frozen RU/KK/EN clean/noise datasets",
+      "expected": "Approved WER/LID targets achieved per profile",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-010",
+        "FR-055"
+      ]
+    },
+    {
+      "id": "FAS-099",
+      "scenario": "Silence/noise vs speech with empty output",
+      "expected": "NO_SPEECH only qualified silence; else error",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-011",
+        "FR-055"
+      ]
+    },
+    {
+      "id": "FAS-100",
+      "scenario": "Change config/model while task retries",
+      "expected": "Same snapshot; recorded verified provenance",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-023",
+        "FR-038",
+        "FR-056"
+      ]
+    },
+    {
+      "id": "FAS-101",
+      "scenario": "Retention/purge incl active task erasure",
+      "expected": "Access blocked, stale writes rejected, tombstone preserved",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-057"
+      ]
+    },
+    {
+      "id": "FAS-102",
+      "scenario": "Inspect logs/audit/metrics/errors/artifacts",
+      "expected": "No media/text/secrets, access audit present",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-015",
+        "FR-057"
+      ]
+    },
+    {
+      "id": "FAS-103",
+      "scenario": "Restore backup, replay deletion ledger, reconcile",
+      "expected": "RPO/RTO measured; no old claim publication",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-058"
+      ]
+    },
+    {
+      "id": "FAS-104",
+      "scenario": "Fresh and upgrade migrations; CPU/GPU image",
+      "expected": "Pinned artifacts, compatible schema, SBOM/scan",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-022",
+        "FR-059"
+      ]
+    },
+    {
+      "id": "FAS-105",
+      "scenario": "100 concurrent API, mixed real queue",
+      "expected": "Approved p95/capacity, zero lost tasks",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-022",
+        "FR-060"
+      ]
+    },
+    {
+      "id": "FAS-106",
+      "scenario": "Dependency outage, drain, alert checks",
+      "expected": "Correct live/ready, alerts, no restart loop",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "requirementIds": [
+        "FR-060"
+      ]
+    }
+  ],
+  "operationCoverage": {
+    "submitTranscription": [
+      "FAS-001",
+      "FAS-007",
+      "FAS-083"
+    ],
+    "getTranscriptionStatus": [
+      "FAS-025",
+      "FAS-041",
+      "FAS-085"
+    ],
+    "getTranscriptionResult": [
+      "FAS-026",
+      "FAS-041",
+      "FAS-101"
+    ],
+    "downloadTranscription": [
+      "FAS-027",
+      "FAS-041",
+      "FAS-101"
+    ],
+    "retryTranscription": [
+      "FAS-037",
+      "FAS-038",
+      "FAS-081",
+      "FAS-082"
+    ],
+    "getLiveness": [
+      "FAS-085",
+      "FAS-106"
+    ],
+    "getReadiness": [
+      "FAS-085",
+      "FAS-106"
+    ],
+    "getMetrics": [
+      "FAS-048",
+      "FAS-085"
+    ]
+  },
+  "evidenceRequired": [
+    "commitSha",
+    "workflowRunId",
+    "jobId",
+    "testCase",
+    "actualAssertions",
+    "fixtureDigest if applicable",
+    "image/model digest if applicable"
+  ],
+  "note": "Mapping is structural candidate, not proof of semantic completeness or execution."
+}

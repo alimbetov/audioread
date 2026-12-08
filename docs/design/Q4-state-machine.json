@@ -1,0 +1,90 @@
+{
+  "states": [
+    "INIT",
+    "PENDING",
+    "COMPLETED",
+    "FAILED"
+  ],
+  "default": "deny",
+  "transitions": [
+    {
+      "from": "INIT",
+      "to": "PENDING",
+      "command": "submit",
+      "guard": "own+identity+quota"
+    },
+    {
+      "from": "PENDING",
+      "to": "PENDING",
+      "command": "claim",
+      "guard": "eligible+capacity"
+    },
+    {
+      "from": "PENDING",
+      "to": "PENDING",
+      "command": "heartbeat/stage",
+      "guard": "valid fence"
+    },
+    {
+      "from": "PENDING",
+      "to": "PENDING",
+      "command": "fail/recover",
+      "guard": "retry budget"
+    },
+    {
+      "from": "PENDING",
+      "to": "COMPLETED",
+      "command": "complete",
+      "guard": "valid fence+result"
+    },
+    {
+      "from": "PENDING",
+      "to": "FAILED",
+      "command": "fail/recover",
+      "guard": "permanent/exhausted"
+    },
+    {
+      "from": "FAILED",
+      "to": "PENDING",
+      "command": "manual retry",
+      "guard": "authorized+eligible+quota+command"
+    },
+    {
+      "from": "INIT",
+      "to": "FAILED",
+      "command": "erase",
+      "guard": "authorized erasure"
+    },
+    {
+      "from": "PENDING",
+      "to": "FAILED",
+      "command": "erase",
+      "guard": "authorized erasure+fence"
+    },
+    {
+      "from": "FAILED",
+      "to": "FAILED",
+      "command": "erase",
+      "guard": "authorized retention"
+    },
+    {
+      "from": "COMPLETED",
+      "to": "COMPLETED",
+      "command": "erase",
+      "guard": "authorized retention"
+    }
+  ],
+  "readOnlyReplays": [
+    "submit PENDING 202",
+    "submit COMPLETED/FAILED 200",
+    "retry same command 202"
+  ],
+  "invariants": [
+    "one STARTED attempt per task",
+    "one active claim",
+    "all active writes fenced after lock",
+    "COMPLETED result atomic",
+    "purged result inaccessible",
+    "attempt count monotonic"
+  ]
+}

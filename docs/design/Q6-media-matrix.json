@@ -1,0 +1,284 @@
+{
+  "target": {
+    "container": "wav",
+    "codec": "pcm_s16le",
+    "sampleRate": 16000,
+    "channels": 1,
+    "maxSamples": 172800000
+  },
+  "selection": "first audio stream by index",
+  "cases": [
+    {
+      "id": "MEDIA-01",
+      "container": "WAV",
+      "codec": "pcm_s16le",
+      "action": "bypass if canonical",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-02",
+      "container": "WAV",
+      "codec": "pcm_s24le",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-03",
+      "container": "WAV",
+      "codec": "pcm_f32le",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-04",
+      "container": "MP3",
+      "codec": "mp3",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-05",
+      "container": "M4A",
+      "codec": "aac",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-06",
+      "container": "ADTS",
+      "codec": "aac",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-07",
+      "container": "OGG",
+      "codec": "vorbis",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-08",
+      "container": "OGG",
+      "codec": "opus",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-09",
+      "container": "FLAC",
+      "codec": "flac",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-10",
+      "container": "ASF",
+      "codec": "wmav2",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-11",
+      "container": "AMR",
+      "codec": "amr_nb",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-12",
+      "container": "AMR",
+      "codec": "amr_wb",
+      "action": "convert",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-13",
+      "container": "WebM",
+      "codec": "opus",
+      "action": "extract",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-14",
+      "container": "WebM",
+      "codec": "vorbis",
+      "action": "extract",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-15",
+      "container": "MP4",
+      "codec": "aac",
+      "action": "extract",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-16",
+      "container": "MOV",
+      "codec": "aac",
+      "action": "extract",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    },
+    {
+      "id": "MEDIA-17",
+      "container": "MOV",
+      "codec": "pcm_s16le",
+      "action": "extract",
+      "priority": "P0",
+      "status": "NOT_EXECUTED",
+      "assertions": [
+        "actual format not extension",
+        "canonical output",
+        "decoded sample bound",
+        "original unchanged",
+        "no external access"
+      ]
+    }
+  ],
+  "negative": [
+    "no audio",
+    "corrupt/truncated",
+    "unsupported codec",
+    "playlist",
+    "nested reference",
+    "external URL",
+    "wrong extension (accept if allowed content)",
+    "oversized decoded output"
+  ],
+  "deferred": [
+    "MKV",
+    "AVI",
+    "3GP",
+    "MPEG",
+    "AIFF"
+  ]
+}
