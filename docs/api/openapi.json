@@ -202,6 +202,29 @@
               }
             }
           },
+          "410": {
+            "description": "Result erased",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request too large",
             "headers": {
@@ -350,7 +373,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Accept INIT only after transaction commit. Replay PENDING 202; terminal retained 200; erased own task 410; missing or foreign 404."
       }
     },
     "/api/v1/transcriptions/{key}/status": {
@@ -573,7 +598,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Return scoped status, including minimal tombstone with resultAvailable=false. No transcript or source identity."
       }
     },
     "/api/v1/transcriptions/{key}": {
@@ -819,7 +846,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Return scoped retained result; own erased task 410. Non-completed text is null."
       }
     },
     "/api/v1/transcriptions/{key}/retry": {
@@ -1010,6 +1039,29 @@
               }
             }
           },
+          "410": {
+            "description": "Result erased",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              },
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Request too large",
             "headers": {
@@ -1158,7 +1210,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Require separate command UUID and reason. Exact replay returns original 202; changed reason or ineligible state 409; erased own task 410."
       }
     },
     "/api/v1/transcriptions/{key}/file": {
@@ -1433,7 +1487,8 @@
             }
           }
         },
-        "x-priority": "P0"
+        "x-priority": "P0",
+        "description": "Return UTF-8 text as <key>.txt; non-completed 409, erased 410."
       }
     },
     "/health/live": {
@@ -1466,7 +1521,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Internal network only; process health."
       }
     },
     "/health/ready": {
@@ -1527,7 +1584,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Internal network only; 503 on admission dependency failure."
       }
     },
     "/metrics": {
@@ -1625,7 +1684,9 @@
               }
             }
           }
-        }
+        },
+        "x-priority": "P0",
+        "description": "Internal network and STT_MONITOR required."
       }
     }
   },
@@ -1650,7 +1711,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 1024,
-            "description": "Exact S3 key; additional UTF-8 byte and segment validation."
+            "description": "Exact S3 object key, 1–1024 UTF-8 bytes; no URL, traversal, controls, backslash or empty segments. No normalization."
           }
         },
         "required": [
@@ -1669,7 +1730,6 @@
           "status": {
             "type": "string",
             "enum": [
-              "INIT",
               "PENDING",
               "COMPLETED",
               "FAILED"
@@ -1915,6 +1975,61 @@
           "diagnosticCode",
           "error",
           "resultAvailable"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "COMPLETED"
+                },
+                "resultAvailable": {
+                  "const": true
+                }
+              },
+              "required": [
+                "status",
+                "resultAvailable"
+              ]
+            },
+            "then": {
+              "properties": {
+                "processingStage": {
+                  "type": "null"
+                },
+                "completedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "error": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "INIT",
+                    "PENDING",
+                    "FAILED"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "resultAvailable": {
+                  "const": false
+                }
+              }
+            }
+          }
         ]
       },
       "Result": {
@@ -2050,10 +2165,24 @@
             "type": "boolean"
           },
           "originalFileName": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "filePath": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "language": {
             "anyOf": [
@@ -2154,6 +2283,40 @@
           "audioDurationSeconds",
           "processingDurationSeconds",
           "text"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "COMPLETED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "resultAvailable": {
+                  "const": true
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "resultAvailable": {
+                  "const": false
+                },
+                "text": {
+                  "type": "null"
+                }
+              }
+            }
+          }
         ]
       }
     }

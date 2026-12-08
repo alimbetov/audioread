@@ -1,0 +1,12 @@
+name: AudioRead OpenAPI Contract
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  openapi-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install openapi-spec-validator==0.7.2 jsonschema==4.23.0
+      - run: python tests/contract/validate_openapi.py
