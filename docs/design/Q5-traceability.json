@@ -159,7 +159,7 @@
     },
     {
       "id": "FR-012",
-      "requirement": "Сохранение текста PostgreSQL",
+      "requirement": "Сохранение текста PostgreSQL в существующей записи по idempotencyKey; без дополнительной записи результата",
       "priority": "P0",
       "component": "inference/result",
       "operationIds": [],
@@ -182,7 +182,7 @@
     },
     {
       "id": "FR-014",
-      "requirement": "Атомарный COMPLETED",
+      "requirement": "Атомарный COMPLETED вместе с текстом в одной fenced транзакции",
       "priority": "P0",
       "component": "inference/result",
       "operationIds": [],
@@ -278,7 +278,7 @@
     },
     {
       "id": "FR-021",
-      "requirement": "TXT export",
+      "requirement": "TXT export из committed text, без физического хранения TXT",
       "priority": "P0",
       "component": "api",
       "operationIds": [
@@ -966,7 +966,7 @@
     {
       "id": "FAS-024",
       "scenario": "Атомарный text + COMPLETED",
-      "expected": "P0",
+      "expected": "Same registered row by idempotencyKey; one atomic commit text+COMPLETED; rollback exposes neither; no duplicate row",
       "priority": "P0",
       "status": "NOT_EXECUTED",
       "requirementIds": [
@@ -1230,7 +1230,7 @@
     {
       "id": "FAS-050",
       "scenario": "Golden Journey",
-      "expected": "P0",
+      "expected": "RustFS→FFmpeg→real Whisper→existing PostgreSQL row COMPLETED; GET result equals DB text; TXT matches UTF-8 bytes",
       "priority": "P0",
       "status": "NOT_EXECUTED",
       "requirementIds": [

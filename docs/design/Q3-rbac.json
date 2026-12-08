@@ -71,7 +71,9 @@
     "claim": "worker role",
     "recover": "recovery role",
     "erase": "retention role",
-    "migrate": "migration owner"
+    "migrate": "migration owner",
+    "publication": "stt_worker only; fenced stt.complete on claimed row; API and registrar cannot mutate result",
+    "resultRead": "stt_api trusted verified client identity; public DTO projection excludes claim token and internal metadata"
   },
   "negative": [
     "missing/invalid JWT 401",

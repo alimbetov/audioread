@@ -77,7 +77,8 @@
   "readOnlyReplays": [
     "submit PENDING 202",
     "submit COMPLETED/FAILED 200",
-    "retry same command 202"
+    "retry same command 202",
+    "GET result/TXT never mutate transcription"
   ],
   "invariants": [
     "one STARTED attempt per task",
@@ -85,6 +86,8 @@
     "all active writes fenced after lock",
     "COMPLETED result atomic",
     "purged result inaccessible",
-    "attempt count monotonic"
+    "attempt count monotonic",
+    "Existing row bound to idempotency_key is updated in place; text and COMPLETED commit together; TXT is derived read only",
+    "No publication with stale or mismatched token; no second result row"
   ]
 }
