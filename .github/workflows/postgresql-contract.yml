@@ -1,0 +1,34 @@
+name: AudioRead PostgreSQL Contract
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  postgres-contract:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: audioread
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: ci_only
+      PGDATABASE: audioread
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply schema and routines
+        run: |
+          psql -v ON_ERROR_STOP=1 -f db/migrations/001_schema.sql
+          psql -v ON_ERROR_STOP=1 -f db/migrations/002_routines.sql
+      - name: Execute transaction contract smoke
+        run: psql -v ON_ERROR_STOP=1 -f db/tests/contract.sql
