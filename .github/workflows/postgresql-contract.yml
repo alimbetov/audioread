@@ -32,3 +32,17 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f db/migrations/002_routines.sql
       - name: Execute transaction contract smoke
         run: psql -v ON_ERROR_STOP=1 -f db/tests/contract.sql
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install database test driver
+        run: python -m pip install 'psycopg[binary]==3.2.9'
+      - name: Deep multi-session qualification
+        run: python db/tests/deep.py
+      - name: Upload exact-SHA database evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-evidence
+          path: db-evidence.json
+          if-no-files-found: error
