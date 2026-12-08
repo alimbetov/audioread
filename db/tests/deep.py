@@ -11,7 +11,8 @@ def connect(**kw):
 
 def sql(q, args=(), **kw):
     with connect(**kw) as c:
-        return c.execute(q,args).fetchall()
+        cur = c.execute(q,args)
+        return cur.fetchall() if cur.description is not None else []
 
 def one(q,args=(),**kw):
     return sql(q,args,**kw)[0][0]
